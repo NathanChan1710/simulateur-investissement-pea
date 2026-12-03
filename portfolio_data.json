@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "last_updated": "2026-12-02 14:52:45",
+    "last_updated": "2026-12-03 19:18:48",
     "total_invested": 13555.3,
-    "total_value": 19325.02,
-    "global_gain_loss": 5769.72,
-    "global_performance_pct": 42.56,
+    "total_value": 19473.85,
+    "global_gain_loss": 5918.55,
+    "global_performance_pct": 43.66,
     "currency": "EUR",
     "status": "ONLINE"
   },
@@ -13,25 +13,25 @@
       "name": "Amundi MSCI World (CW8)",
       "shares": 22.0,
       "pru": 512.26,
-      "current_price": 706.96,
+      "current_price": 711.2,
       "invested_value": 11269.8,
-      "current_value": 15553.12,
-      "gain_loss": 4283.32,
-      "performance_pct": 38.01,
+      "current_value": 15646.4,
+      "gain_loss": 4376.6,
+      "performance_pct": 38.83,
       "target_allocation_pct": 80.0,
-      "current_allocation_pct": 80.48
+      "current_allocation_pct": 80.35
     },
     "PAEEM.PA": {
       "name": "Amundi PEA Emerging Markets (PAEEM)",
       "shares": 110.0,
       "pru": 20.78,
-      "current_price": 34.29,
+      "current_price": 34.79,
       "invested_value": 2285.5,
-      "current_value": 3771.9,
-      "gain_loss": 1486.4,
-      "performance_pct": 65.04,
+      "current_value": 3827.45,
+      "gain_loss": 1541.95,
+      "performance_pct": 67.47,
       "target_allocation_pct": 20.0,
-      "current_allocation_pct": 19.52
+      "current_allocation_pct": 19.65
     }
   },
   "history": [
@@ -517,6 +517,13 @@
       "total_invested": 13555.3,
       "gain_loss": 5769.72,
       "performance_pct": 42.56
+    },
+    {
+      "date": "2026-12-03",
+      "total_value": 19473.85,
+      "total_invested": 13555.3,
+      "gain_loss": 5918.55,
+      "performance_pct": 43.66
     }
   ]
 }
