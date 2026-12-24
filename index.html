@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>(NOTHING) PEA STUDIO // Simulateur DCA & Comparateur d'Épargne</title>
-  <meta name="description" content="Simulateur d'investissement PEA interactif : multi-ETF, projections de gains historiques, fiscalité 5 ans et comparateur détaillé avec Livret A, Assurance-Vie et Compte-Titres." />
-  
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23d71920'/></svg>" />
+  <title>PEA STUDIO — Simulateur DCA &amp; Comparateur d'Épargne</title>
+  <meta name="description" content="Simulateur d'investissement PEA interactif : multi-ETF, recherche ISIN, projections de gains historiques, fiscalité 5 ans et comparateur détaillé avec Livret A, Assurance-Vie et Compte-Titres." />
 
-  <!-- Google Fonts: Space Grotesk (Police principale lisse et moderne), Inter, Space Mono -->
+  <!-- Favicon — courbe de tendance haussière -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polyline points='10,80 30,50 55,62 85,18' stroke='%2322c55e' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='85' cy='18' r='8' fill='%2322c55e'/></svg>" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -20,38 +20,53 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Fond en grille de points Nothing OS -->
+  <!-- Fond en grille de points -->
   <div class="dot-matrix-bg"></div>
 
   <div class="container">
     <!-- ====================================================================
-         HEADER : Marque Nothing OS, Navigation & Switch Mode Jour / Nuit
+         HEADER : Logo PEA Studio, Navigation & Switch Mode Jour / Nuit
          ==================================================================== -->
     <header class="header">
       <div class="brand">
-        <span class="glyph-record" id="brand-glyph" title="Système Actif"></span>
+        <!-- Logo SVG : courbe de tendance haussière -->
+        <div class="brand-logo">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polyline points="4,30 12,18 20,23 32,7" stroke="var(--color-profit)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="4"  cy="30" r="3" fill="var(--color-profit)"/>
+            <circle cx="12" cy="18" r="3" fill="var(--color-profit)"/>
+            <circle cx="20" cy="23" r="3" fill="var(--color-profit)"/>
+            <circle cx="32" cy="7"  r="3" fill="var(--color-profit)"/>
+          </svg>
+        </div>
         <div class="brand-title">
           <div class="brand-title-row">
-            <span class="font-display brand-name">(NOTHING)</span>
-            <span class="brand-badge font-mono">[PEA STUDIO]</span>
+            <span class="font-display brand-name">PEA STUDIO</span>
+            <span class="brand-badge font-mono">[SIMULATEUR INVESTISSEMENT]</span>
           </div>
           <span class="brand-sub">DCA // FISCALITÉ // COMPARATEUR D'ÉPARGNE</span>
         </div>
       </div>
 
       <div class="header-controls">
-        <!-- Switch Thème Jour / Nuit sans emoji -->
+        <!-- Bouton d'ouverture du Guide en Pop-up -->
+        <button id="open-guide-btn" class="guide-toggle-btn font-mono" aria-label="Ouvrir le guide PEA">
+          <span class="guide-icon">📖</span>
+          <span>GUIDE PEA</span>
+        </button>
+
+        <!-- Switch Thème Jour / Nuit -->
         <button id="theme-toggle-btn" class="theme-toggle" aria-label="Changer le thème" title="Bascule Mode Jour / Nuit">
           <span class="theme-dot"></span>
           <span id="theme-label" class="font-mono theme-text">MODE JOUR</span>
         </button>
 
         <!-- Onglets Navigation Rapide -->
-        <nav class="nav-tabs font-mono">
-          <a href="#simulator-section" class="nav-link active">SIMULATEUR DCA</a>
-          <a href="#fiscalite-section" class="nav-link">RÈGLE 5 ANS</a>
-          <a href="#comparateur-section" class="nav-link">COMPARATEUR ÉPARGNE</a>
-          <a href="#guide-section" class="nav-link">GUIDE</a>
+        <nav class="nav-tabs font-mono" id="main-nav-tabs">
+          <a href="#simulator-section" class="nav-link active">01 // ACTIFS &amp; DCA</a>
+          <a href="#fiscalite-section" class="nav-link">02 // FISCALITÉ</a>
+          <a href="#comparateur-section" class="nav-link">03 // COMPARATEUR</a>
+          <a href="#regle4-section" class="nav-link">04 // RÈGLE DES 4%</a>
         </nav>
       </div>
     </header>
@@ -61,10 +76,10 @@
          ==================================================================== -->
     <section class="intro-banner">
       <div class="intro-content">
-        <div class="intro-tag font-mono">[STRATÉGIE PEA DCA & INTÉRÊTS COMPOSÉS]</div>
-        <h1 class="intro-heading font-display">OPTIMISEZ VOS INVESTISSEMENTS & COMPAREZ VOS ENVELOPPES D'ÉPARGNE</h1>
+        <div class="intro-tag font-mono">[STRATÉGIE PEA DCA &amp; INTÉRÊTS COMPOSÉS]</div>
+        <h1 class="intro-heading font-display">OPTIMISEZ VOS INVESTISSEMENTS &amp; COMPAREZ VOS ENVELOPPES D'ÉPARGNE</h1>
         <p class="intro-p">
-          Sélectionnez <strong>jusqu'à 5 ETF ou actions éligibles au PEA</strong>, personnalisez vos versements mensuels et projetez vos gains nets. Analysez en direct la différence fiscale <strong>avant et après 5 ans</strong> et comparez vos rendements face au <strong>Livret A, à l'Assurance-Vie et au Compte-Titres</strong>.
+          Sélectionnez <strong>jusqu'à 5 ETF ou actions éligibles au PEA</strong>, importez n'importe quel actif par <strong>code ISIN ou ticker</strong>, personnalisez vos versements et projetez vos gains nets. Analysez en direct la différence fiscale <strong>avant et après 5 ans</strong> et comparez vos rendements face au <strong>Livret A, à l'Assurance-Vie et au Compte-Titres</strong>.
         </p>
       </div>
       <div class="intro-stats-summary font-mono">
@@ -73,11 +88,29 @@
           <span>PLAFOND DU PEA : 150 000 € DE VERSEMENTS</span>
         </div>
         <div class="intro-stat-pill highlight-pill">
-          <span class="pill-dot red-dot"></span>
+          <span class="pill-dot green-dot"></span>
           <span>APRÈS 5 ANS : 0% D'IMPÔT SUR LE REVENU</span>
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         PARAMÈTRES PROFIL : ÂGE INITIAL
+         ==================================================================== -->
+    <div class="user-profile-bar widget">
+      <div class="profile-bar-left">
+        <div class="profile-tag font-mono">[PARAMÈTRE DU PROFIL // HORIZON DE VIE]</div>
+        <div class="profile-label font-display">QUEL EST VOTRE ÂGE ACTUEL ?</div>
+        <div class="profile-sub font-mono">Personnalise la trajectoire complète de votre patrimoine jusqu'à vos 100 ans.</div>
+      </div>
+      <div class="profile-bar-right">
+        <div class="age-input-box">
+          <input type="number" id="user-age-input" class="user-age-field font-display" value="21" min="1" max="99" step="1" />
+          <span class="age-unit font-mono">ANS</span>
+        </div>
+        <div class="age-helper-pill font-mono" id="age-projection-preview">PROJECTION JUSQU'À 100 ANS (+79 ANS)</div>
+      </div>
+    </div>
 
     <!-- ====================================================================
          SECTION 1 : SÉLECTEUR MULTI-ACTIFS (MAX 5) & MONTANTS MENSUELS
@@ -86,7 +119,7 @@
       <div class="section-header">
         <div class="section-title-group">
           <span class="section-num font-mono">01 // CONFIGURATION</span>
-          <h2 class="section-title font-display">VOS ACTIFS & MONTANTS MENSUELS (MAX 5)</h2>
+          <h2 class="section-title font-display">VOS ACTIFS &amp; MONTANTS MENSUELS (MAX 5)</h2>
         </div>
         <div class="section-actions">
           <span id="asset-count-badge" class="badge-count font-mono">2 / 5 ACTIFS SÉLECTIONNÉS</span>
@@ -118,7 +151,7 @@
               <span>HORIZON DE PLACEMENT : <strong id="duration-years-val" class="highlight-val">10 ANS</strong></span>
               <span id="pea-maturity-tag" class="maturity-tag font-mono">[PEA MATURE - EXONÉRÉ D'IMPÔT IR]</span>
             </div>
-            
+
             <div class="slider-wrapper">
               <input type="range" id="duration-slider" min="1" max="30" value="10" step="1" class="custom-range" />
               <div class="slider-ticks font-mono">
@@ -160,8 +193,8 @@
     <section id="fiscalite-section" class="section-container">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-num font-mono">02 // SIMULATION DE RETRAIT & FISCALITÉ PEA</span>
-          <h2 class="section-title font-display">SYNTHÈSE DE RETRAIT : CAPITAL, PLUS-VALUES & NET EN POCHE</h2>
+          <span class="section-num font-mono">02 // SIMULATION DE RETRAIT &amp; FISCALITÉ PEA</span>
+          <h2 class="section-title font-display">SYNTHÈSE DE RETRAIT : CAPITAL, PLUS-VALUES &amp; NET EN POCHE</h2>
         </div>
         <!-- Indicateur Statut Fiscal -->
         <div id="tax-status-indicator" class="tax-status-pill font-mono status-mature">
@@ -172,7 +205,7 @@
 
       <!-- Bento Grid des 4 Chiffres Clés -->
       <div class="bento-results-grid">
-        
+
         <!-- CARTE 1: Capital Versé -->
         <div class="result-card widget">
           <div class="result-card-header font-mono">
@@ -198,7 +231,7 @@
           <div class="result-card-body">
             <div class="result-sub-label font-mono">GAINS GÉNÉRÉS PAR LE MARCHÉ</div>
             <div id="res-gross-gain" class="result-big-val font-display profit">+42 850,20 €</div>
-            <div class="result-detail font-mono profit" id="res-gain-multiplier">+59.5% de performance cumulée</div>
+            <div class="result-detail font-mono profit" id="res-gain-multiplier">+59.5% de performance totale</div>
           </div>
           <div class="result-card-footer font-mono">
             <span>Valorisation brute : <strong id="res-gross-total">114 850,20 €</strong></span>
@@ -233,7 +266,7 @@
             <div class="result-sub-label font-mono">SOMME FINALE APRÈS PRÉLÈVEMENTS</div>
             <div id="res-net-payout" class="result-big-val font-display highlight-white">107 479,97 €</div>
             <div class="result-detail font-mono" id="res-net-gain-only">
-              dont <strong>+35 479,97 €</strong> de gains nets
+              dont <strong>+35 479,97 €</strong> de gains nets en poche
             </div>
           </div>
           <div class="result-card-footer font-mono">
@@ -248,13 +281,14 @@
         <div class="chart-header-row">
           <div class="chart-title-group">
             <span class="widget-tag font-mono">[PROJECTION GRAPHIQUE TEMPORELLE]</span>
-            <h3 class="chart-main-title font-display">ÉVOLUTION ANNUELLE : CAPITAL, BRUT & NET EN POCHE</h3>
+            <h3 class="chart-main-title font-display">ÉVOLUTION ANNUELLE : PEA VS PLAN D'ÉPARGNE COMPARÉ</h3>
           </div>
-          
+
           <div class="chart-legend-custom font-mono">
+            <span class="legend-item"><span class="legend-box box-gross"></span> Valeur Brute PEA</span>
+            <span class="legend-item"><span class="legend-box box-net"></span> Net PEA (Après taxes)</span>
+            <span class="legend-item"><span class="legend-box box-comp"></span> <span id="legend-comp-label">Livret A / LDDS</span></span>
             <span class="legend-item"><span class="legend-box box-invested"></span> Capital Versé</span>
-            <span class="legend-item"><span class="legend-box box-gross"></span> Valeur Brute Totale</span>
-            <span class="legend-item"><span class="legend-box box-net"></span> Net en Poche (Après taxes)</span>
           </div>
         </div>
 
@@ -263,7 +297,7 @@
         </div>
 
         <div class="chart-footer-note font-mono">
-          <span>* Projection calculée sur la base des rendements historiques moyens avec réinvestissement mensuel des dividendes.</span>
+          <span>* Projection basée sur les rendements historiques moyens avec réinvestissement mensuel. La courbe orangée représente le plan sélectionné dans le comparateur ci-dessous.</span>
         </div>
       </div>
     </section>
@@ -284,7 +318,7 @@
 
       <!-- Carte Principale du Comparateur avec Menu Déroulant -->
       <div class="comparator-interactive-card widget">
-        
+
         <!-- Barre de Contrôle du Choix du Plan -->
         <div class="comparator-selector-bar">
           <div class="selector-label-group">
@@ -304,11 +338,11 @@
 
         <!-- Duel Face-à-Face en 2 Colonnes -->
         <div class="duel-grid">
-          
-          <!-- COLONNE GAUCHE : LE PEA (Votre Configuration de la Partie 1) -->
+
+          <!-- COLONNE GAUCHE : LE PEA -->
           <div class="duel-col duel-pea winner-border">
             <div class="duel-col-header">
-              <span class="duel-badge font-mono highlight-green">[VOTRE STRATÉGIE PEA - PARTIE 1]</span>
+              <span class="duel-badge font-mono highlight-green">[VOTRE STRATÉGIE PEA — PARTIE 1]</span>
               <h3 class="duel-title font-display">PEA (PLAN D'ÉPARGNE EN ACTIONS)</h3>
               <div class="duel-cagr font-display highlight-green" id="duel-cagr-pea">+8.48 %<span class="unit-sub font-sans">/an</span></div>
             </div>
@@ -343,7 +377,7 @@
             </div>
           </div>
 
-          <!-- COLONNE DROITE : LE PLAN SÉLECTIONNÉ (Avec exactement les mêmes versements) -->
+          <!-- COLONNE DROITE : LE PLAN SÉLECTIONNÉ -->
           <div class="duel-col duel-competitor" id="duel-competitor-card">
             <div class="duel-col-header">
               <span class="duel-badge font-mono" id="competitor-badge">[PLAN COMPARÉ]</span>
@@ -389,7 +423,7 @@
             <span class="verdict-badge font-mono">[SURPERFORMANCE DU PEA]</span>
             <div class="verdict-amount font-display highlight-green" id="verdict-diff-amount">+22 977,67 € DE GAINS EN PLUS</div>
             <div class="verdict-desc font-sans" id="verdict-diff-text">
-              En investissant <strong>600 € par mois pendant 10 ans</strong> sur votre PEA plutôt que sur le Livret A, vous gagnez <strong>22 977,67 € supplémentaires</strong> nets d'impôts sur votre compte bancaire.
+              Chargement...
             </div>
           </div>
           <div class="verdict-banner-right font-mono">
@@ -404,48 +438,189 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 4 : GUIDE DIDACTIQUE & FAQ PÉDAGOGIQUE
+         SECTION 4 : RÈGLE DES 4% — REVENU MENSUEL DEPUIS LE PEA
          ==================================================================== -->
-    <section id="guide-section" class="section-container">
+    <section id="regle4-section" class="section-container">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-num font-mono">04 // GUIDE PÉDAGOGIQUE</span>
-          <h2 class="section-title font-display">COMPRENDRE LE FONCTIONNEMENT DU PEA</h2>
+          <span class="section-num font-mono">04 // INDÉPENDANCE FINANCIÈRE</span>
+          <h2 class="section-title font-display">RÈGLE DES 4% : VOTRE SALAIRE MENSUEL DEPUIS LE PEA</h2>
+        </div>
+        <div class="section-actions">
+          <span class="badge-count font-mono" id="regle4-horizon-badge">APRÈS 10 ANS D'INVESTISSEMENT</span>
         </div>
       </div>
 
-      <div class="faq-grid">
-        
-        <div class="faq-card widget">
-          <div class="faq-q font-display">1. QU'EST-CE QUE LE PLAN D'ÉPARGNE EN ACTIONS (PEA) ?</div>
-          <p class="faq-a">
-            Le <strong>PEA</strong> est une enveloppe fiscale réglementée par l'État français destinée à encourager l'investissement dans les entreprises. Vous pouvez y verser jusqu'à <strong>150 000 €</strong> de capital. Les gains générés à l'intérieur du compte ne sont soumis à aucune limite de montant.
-          </p>
+      <div class="widget regle4-card">
+
+        <!-- Intro pédagogique -->
+        <div class="regle4-intro">
+          <div class="regle4-intro-left">
+            <span class="regle4-rule-tag font-mono">[RÈGLE DES 4% — TRINITY STUDY]</span>
+            <p class="regle4-intro-text">
+              La <strong>règle des 4%</strong> stipule que vous pouvez retirer <strong>4% de votre portefeuille par an</strong> sans jamais l'épuiser sur 30 ans (taux de survie historique &gt;95%). Appliquée à votre PEA, elle calcule le <strong>revenu mensuel passif</strong> généré par votre capital accumulé.
+            </p>
+          </div>
+          <div class="regle4-intro-right font-mono">
+            <div class="regle4-formula-box">
+              <span class="formula-label">FORMULE</span>
+              <span class="formula-text font-display">Capital Net × Taux ÷ 12</span>
+              <span class="formula-sub">= Salaire mensuel retiré</span>
+            </div>
+          </div>
         </div>
 
-        <div class="faq-card widget">
-          <div class="faq-q font-display">2. POURQUOI LA RÈGLE DES 5 ANS EST-ELLE CRUCIALE ?</div>
-          <p class="faq-a">
-            La date d'ouverture du PEA (premier versement) fait foi. Dès que le compte atteint son <strong>5ème anniversaire</strong>, vous bénéficiez d'une <strong>exonération totale d'impôt sur le revenu</strong> sur vos plus-values (seuls les 17.2% de prélèvements sociaux sont dus lors d'un retrait vers votre compte bancaire). De plus, les retraits partiels ne clôturent plus le plan.
-          </p>
+        <!-- Slider taux de retrait (0% à 100%) -->
+        <div class="regle4-rate-control">
+          <div class="regle4-rate-label font-mono">
+            <span>TAUX DE RETRAIT ANNUEL :</span>
+            <strong id="regle4-rate-val" class="highlight-val font-display">4.0 %</strong>
+            <span class="control-sub">(De 0% réinvestissement total à 100% retrait intégral)</span>
+          </div>
+          <input type="range" id="regle4-rate-slider" min="0" max="100" value="4" step="0.5" class="custom-range regle4-slider" />
+          <div class="regle4-rate-chips font-mono">
+            <button class="chip-btn regle4-chip" data-rate="0">0% (AUCUN RETRAIT)</button>
+            <button class="chip-btn regle4-chip" data-rate="3">3% (SÉCURISÉ)</button>
+            <button class="chip-btn regle4-chip key-chip active" data-rate="4">4% (STANDARD)</button>
+            <button class="chip-btn regle4-chip" data-rate="5">5% (MODÉRÉ)</button>
+            <button class="chip-btn regle4-chip" data-rate="10">10% (RENTE FORTE)</button>
+            <button class="chip-btn regle4-chip" data-rate="25">25% (CONSOMMATION)</button>
+            <button class="chip-btn regle4-chip" data-rate="50">50% (VIDAGE RAPIDE)</button>
+            <button class="chip-btn regle4-chip" data-rate="100">100% (RETRAIT TOTAL)</button>
+          </div>
         </div>
 
-        <div class="faq-card widget">
-          <div class="faq-q font-display">3. COMMENT FONCTIONNE LA STRATÉGIE DCA (DOLLAR COST AVERAGING) ?</div>
-          <p class="faq-a">
-            Le <strong>DCA</strong> consiste à investir une somme fixe tous les mois (par exemple 400 € chaque 15 du mois), sans se soucier des fluctuations quotidiennes du marché. Vous achetez automatiquement plus d'actions quand les cours baissent et moins quand ils montent, lissant votre Prix de Revient Unitaire (PRU).
-          </p>
+        <!-- Résultats 3 blocs -->
+        <div class="regle4-results-grid">
+          <div class="regle4-result-block">
+            <div class="regle4-block-label font-mono">[CAPITAL NET EN POCHE]</div>
+            <div class="regle4-block-val font-display" id="regle4-capital">107 479,97 €</div>
+            <div class="regle4-block-sub font-mono">Après <span id="regle4-years-ref">10 ans</span> + fiscalité PEA</div>
+          </div>
+          <div class="regle4-result-block regle4-hero-block">
+            <div class="regle4-block-label font-mono">[REVENU MENSUEL BRUT]</div>
+            <div class="regle4-block-val font-display highlight-green" id="regle4-monthly-gross">358 €/mois</div>
+            <div class="regle4-block-sub font-mono">Avant prélèvements sociaux (17.2% sur la part gains)</div>
+          </div>
+          <div class="regle4-result-block">
+            <div class="regle4-block-label font-mono">[REVENU MENSUEL NET]</div>
+            <div class="regle4-block-val font-display" id="regle4-monthly-net">297 €/mois</div>
+            <div class="regle4-block-sub font-mono">Après 17.2% PS (PEA mature &gt; 5 ans, 0% IR)</div>
+          </div>
         </div>
 
-        <div class="faq-card widget">
-          <div class="faq-q font-display">4. COMMENT ACHETER LE S&P 500 OU LE MSCI WORLD SUR UN PEA ?</div>
-          <p class="faq-a">
-            Bien que le PEA exige au moins 75% d'actifs européens, les émetteurs majeurs (Amundi, BNP Paribas, iShares) proposent des <strong>ETF synthétiques éligibles au PEA</strong> (ex: CW8, ESE, UST). Ils utilisent des contrats de swap pour répliquer fidèlement la performance des indices américains et mondiaux en toute conformité légale.
-          </p>
+        <!-- Bandeau stats complémentaires -->
+        <div class="regle4-compare-strip font-mono">
+          <div class="regle4-compare-item">
+            <span class="regle4-compare-label">RETRAIT ANNUEL TOTAL</span>
+            <span class="regle4-compare-val font-display" id="regle4-annual">4 299 €/an</span>
+          </div>
+          <div class="regle4-compare-divider"></div>
+          <div class="regle4-compare-item">
+            <div class="label-with-help">
+              <span class="regle4-compare-label">DURÉE SANS CROISSANCE</span>
+              <span class="help-tooltip-icon" title="Scénario 'argent sous le matelas' : si votre portefeuille cessait totalement de faire des rendements (0% de gain par an), c'est le nombre d'années exact qu'il vous faudrait pour consommer tout le capital en maintenant ce même montant de retrait chaque année. (Exemple : à 4%/an = 100 ÷ 4 = 25 ans).">ⓘ</span>
+            </div>
+            <span class="regle4-compare-val font-display" id="regle4-duration">25 ANS</span>
+            <span class="compare-sub-desc font-sans">Si 0% de rendement boursier (100% ÷ taux)</span>
+          </div>
+          <div class="regle4-compare-divider"></div>
+          <div class="regle4-compare-item">
+            <span class="regle4-compare-label">CAPITAL APRÈS 30 ANS (AVEC CAGR)</span>
+            <span class="regle4-compare-val font-display highlight-green" id="regle4-remaining">CAPITAL INTACT</span>
+          </div>
         </div>
 
+        <div class="regle4-note font-mono">
+          <span>⚠ Les retraits PEA sont soumis aux <strong>prélèvements sociaux (17.2%)</strong> sur la fraction gains de chaque retrait, mais <strong>0% d'impôt sur le revenu</strong> après 5 ans. Le calcul net tient compte du ratio gains/capital de votre portefeuille.</span>
+        </div>
+
+      </div>
+
+      <!-- Nouveau Graphique Jusqu'à 100 ans : Phase Épargne + Phase Rente selon l'Âge -->
+      <div class="chart-widget widget" style="margin-top: 24px;">
+        <div class="chart-header-row">
+          <div class="chart-title-group">
+            <span class="widget-tag font-mono" id="life-chart-tag">[PROJECTION DE PATRIMOINE JUSQU'À 100 ANS]</span>
+            <h3 class="chart-main-title font-display" id="life-chart-title">TRAJECTOIRE DE VIE : DE <span id="life-start-age">21</span> À 100 ANS</h3>
+          </div>
+
+          <div class="chart-legend-custom font-mono">
+            <span class="legend-item"><span class="legend-box box-gross"></span> Phase 1 : Accumulation DCA</span>
+            <span class="legend-item"><span class="legend-box box-net"></span> Phase 2 : Rente &amp; Retraits (<span id="legend-rate-val">4%</span>/an)</span>
+          </div>
+        </div>
+
+        <div class="chart-container-large">
+          <canvas id="lifeProjectionChart"></canvas>
+        </div>
+
+        <div class="chart-footer-note font-mono">
+          <span>* Ce graphique projette votre patrimoine <strong>jusqu'à l'âge de 100 ans</strong> : la phase d'épargne DCA jusqu'au terme choisi, puis la phase de rente avec retraits continus et intérêts composés.</span>
+        </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         MODAL : GUIDE DIDACTIQUE PEA (POP-UP)
+         ==================================================================== -->
+    <div id="guide-modal" class="modal-overlay hidden">
+      <div class="modal-card widget guide-modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="font-mono modal-tag">[GUIDE DIDACTIQUE &amp; FAQ PÉDAGOGIQUE]</span>
+            <h3 class="modal-title font-display">TOUT COMPRENDRE SUR LE PEA</h3>
+          </div>
+          <button id="close-guide-btn" class="close-btn" aria-label="Fermer le guide">✕</button>
+        </div>
+
+        <div class="guide-modal-content">
+          <div class="faq-grid">
+            <div class="faq-card widget">
+              <div class="faq-q font-display">1. QU'EST-CE QUE LE PLAN D'ÉPARGNE EN ACTIONS (PEA) ?</div>
+              <p class="faq-a">
+                Le <strong>PEA</strong> est une enveloppe fiscale réglementée par l'État français destinée à encourager l'investissement dans les entreprises. Vous pouvez y verser jusqu'à <strong>150 000 €</strong> de capital. Les gains générés à l'intérieur du compte ne sont soumis à aucune limite de montant.
+              </p>
+            </div>
+
+            <div class="faq-card widget">
+              <div class="faq-q font-display">2. POURQUOI LA RÈGLE DES 5 ANS EST-ELLE CRUCIALE ?</div>
+              <p class="faq-a">
+                La date d'ouverture du PEA (premier versement) fait foi. Dès que le compte atteint son <strong>5ème anniversaire</strong>, vous bénéficiez d'une <strong>exonération totale d'impôt sur le revenu</strong> sur vos plus-values (seuls les 17.2% de prélèvements sociaux sont dus lors d'un retrait vers votre compte bancaire). De plus, les retraits partiels ne clôturent plus le plan.
+              </p>
+            </div>
+
+            <div class="faq-card widget">
+              <div class="faq-q font-display">3. COMMENT FONCTIONNE LA STRATÉGIE DCA (DOLLAR COST AVERAGING) ?</div>
+              <p class="faq-a">
+                Le <strong>DCA</strong> consiste à investir une somme fixe tous les mois (par exemple 400 € chaque 15 du mois), sans se soucier des fluctuations quotidiennes du marché. Vous achetez automatiquement plus d'actions quand les cours baissent et moins quand ils montent, lissant votre Prix de Revient Unitaire (PRU).
+              </p>
+            </div>
+
+            <div class="faq-card widget">
+              <div class="faq-q font-display">4. COMMENT UTILISER LA RECHERCHE PAR ISIN ?</div>
+              <p class="faq-a">
+                Cliquez sur <strong>+ AJOUTER UN ACTIF</strong>, puis saisissez un code <strong>ISIN</strong> (ex: <code>FR0010315770</code>) ou un <strong>ticker</strong> (ex: <code>CW8.PA</code>) dans le champ de recherche. L'application récupère automatiquement les performances historiques, les frais de gestion et calcule un CAGR estimé pour alimenter votre simulation.
+              </p>
+            </div>
+
+            <div class="faq-card widget">
+              <div class="faq-q font-display">5. QU'EST-CE QUE LA RÈGLE DES 4% (TRINITY STUDY) ?</div>
+              <p class="faq-a">
+                Issue d'études universitaires sur les données boursières sur plus de 100 ans, la <strong>règle des 4%</strong> démontre qu'en retirant chaque année 4% de votre capital boursier diversifié, vous pouvez vous verser un revenu régulier sans jamais épuiser votre portefeuille sur 30 ans.
+              </p>
+            </div>
+
+            <div class="faq-card widget">
+              <div class="faq-q font-display">6. QU'EST-CE QUE LA "DURÉE SANS CROISSANCE" ?</div>
+              <p class="faq-a">
+                C'est le nombre d'années de survie de votre capital dans le pire scénario possible : celui où les marchés feraient <strong>0% de gain</strong> par an. Par exemple, à 4% de retrait par an, vous mettriez <strong>25 ans</strong> (100 ÷ 4) à consommer votre épargne même sans le moindre euro de rendement !
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ====================================================================
          MODAL : CATALOGUE D'ACTIFS DISPONIBLES
@@ -464,7 +639,7 @@
         <div class="catalog-filter-tabs font-mono">
           <button class="filter-chip active" data-cat="all">TOUS</button>
           <button class="filter-chip" data-cat="etf-monde">ETF MONDE / US</button>
-          <button class="filter-chip" data-cat="etf-geo">ETF ÉMERGENTS & EUROPE</button>
+          <button class="filter-chip" data-cat="etf-geo">ETF ÉMERGENTS &amp; EUROPE</button>
           <button class="filter-chip" data-cat="actions">ACTIONS FRANÇAISES</button>
         </div>
 
@@ -473,11 +648,23 @@
           <!-- Injecté par JavaScript -->
         </div>
 
-        <!-- Formulaire d'ajout d'actif sur-mesure -->
+        <!-- Section Recherche ISIN / Ticker -->
+        <div class="isin-search-section">
+          <div class="isin-search-title font-mono">🔍 IMPORTER PAR ISIN OU TICKER</div>
+          <div class="isin-search-row">
+            <input type="text" id="isin-search-input" placeholder="Ex: FR0010315770  ou  CW8.PA  ou  AAPL" class="custom-input font-mono isin-input" />
+            <button id="isin-search-btn" class="btn-primary font-mono">RECHERCHER</button>
+          </div>
+          <div id="isin-search-loading" class="isin-loading hidden font-mono">⏳ Recherche en cours...</div>
+          <div id="isin-search-error" class="isin-error hidden font-mono"></div>
+          <div id="isin-search-result" class="hidden"></div>
+        </div>
+
+        <!-- Formulaire d'ajout d'actif sur-mesure (manuel) -->
         <div class="custom-asset-form">
-          <div class="custom-form-title font-mono">+ AJOUTER UN ACTIF PERSONNALISÉ</div>
+          <div class="custom-form-title font-mono">+ AJOUTER MANUELLEMENT (RENDEMENT CONNU)</div>
           <div class="custom-inputs-row">
-            <input type="text" id="custom-ticker" placeholder="Ticker (ex: NVDA / TTE.PA)" class="custom-input font-mono" />
+            <input type="text" id="custom-ticker" placeholder="Ticker (ex: NVDA)" class="custom-input font-mono" />
             <input type="text" id="custom-name" placeholder="Nom de l'actif" class="custom-input font-sans" />
             <input type="number" id="custom-cagr" placeholder="Rendement % / an (ex: 8.5)" step="0.1" class="custom-input font-mono" />
             <button id="add-custom-asset-btn" class="btn-primary font-mono">AJOUTER</button>
@@ -492,10 +679,10 @@
     <footer class="footer font-mono">
       <div class="footer-left">
         <span class="glyph-footer-dot"></span>
-        <span>(NOTHING) PEA STUDIO // APPLICATION CLIENT-SIDE & OPEN-SOURCE</span>
+        <span>PEA STUDIO // SIMULATEUR D'INVESTISSEMENT OPEN-SOURCE &amp; CLIENT-SIDE</span>
       </div>
       <div class="footer-right">
-        <span>DESIGN SYSTEM NOTHING OS // TYPOGRAPHIE ULTRA-LISSE</span>
+        <span>DONNÉES YAHOO FINANCE // CALCULS FISCAUX FRANÇAIS 2024</span>
       </div>
     </footer>
   </div>
