@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "last_updated": "2026-12-24 22:28:46",
+    "last_updated": "2026-12-25 22:27:37",
     "total_invested": 13555.3,
     "total_value": 19478.47,
     "global_gain_loss": 5923.17,
@@ -611,6 +611,13 @@
     },
     {
       "date": "2026-12-24",
+      "total_value": 19478.47,
+      "total_invested": 13555.3,
+      "gain_loss": 5923.17,
+      "performance_pct": 43.7
+    },
+    {
+      "date": "2026-12-25",
       "total_value": 19478.47,
       "total_invested": 13555.3,
       "gain_loss": 5923.17,
